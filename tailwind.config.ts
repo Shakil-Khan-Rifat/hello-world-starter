@@ -16,6 +16,10 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Playfair Display', 'Georgia', 'serif'],
+        script: ['Cormorant Garamond', 'Georgia', 'serif'],
+      },
+      letterSpacing: {
+        widest2: '0.35em',
       },
       colors: {
         border: "hsl(var(--border))",
@@ -51,10 +55,10 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        lime: {
-          DEFAULT: "hsl(var(--lime))",
-          light: "hsl(var(--lime-light))",
-          dark: "hsl(var(--lime-dark))",
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          light: "hsl(var(--gold-light))",
+          dark: "hsl(var(--gold-dark))",
         },
         charcoal: {
           DEFAULT: "hsl(var(--charcoal))",
@@ -65,6 +69,9 @@ export default {
         },
         "off-white": {
           DEFAULT: "hsl(var(--off-white))",
+        },
+        cream: {
+          DEFAULT: "hsl(var(--cream))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -107,6 +114,34 @@ export default {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
         },
+        "ken-burns": {
+          "0%": { transform: "scale(1) translate(0, 0)" },
+          "100%": { transform: "scale(1.15) translate(-1%, -1%)" },
+        },
+        "marquee": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-50%)" },
+        },
+        "shimmer": {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        "glow-pulse": {
+          "0%, 100%": { opacity: "0.5", transform: "scale(1)" },
+          "50%": { opacity: "1", transform: "scale(1.06)" },
+        },
+        "underline-grow": {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" },
+        },
+        "spin-slow": {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
+        },
+        "reveal-mask": {
+          "0%": { clipPath: "inset(0 100% 0 0)" },
+          "100%": { clipPath: "inset(0 0 0 0)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -115,6 +150,19 @@ export default {
         "fade-in": "fade-in 0.6s ease-out forwards",
         "scale-in": "scale-in 0.5s ease-out forwards",
         "float": "float 6s ease-in-out infinite",
+        "ken-burns": "ken-burns 16s ease-out forwards",
+        "marquee": "marquee 30s linear infinite",
+        "shimmer": "shimmer 3s linear infinite",
+        "glow-pulse": "glow-pulse 4s ease-in-out infinite",
+        "underline-grow": "underline-grow 0.6s ease-out forwards",
+        "spin-slow": "spin-slow 12s linear infinite",
+        "reveal-mask": "reveal-mask 1s cubic-bezier(0.65,0,0.35,1) forwards",
+      },
+      backgroundImage: {
+        "gold-shimmer": "linear-gradient(110deg, transparent 40%, hsl(var(--gold-light)) 50%, transparent 60%)",
+      },
+      transitionTimingFunction: {
+        luxury: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

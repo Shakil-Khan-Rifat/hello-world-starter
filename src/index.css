@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 38% 97%;
+    --foreground: 0 0% 10%;
+
+    --card: 40 30% 98%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 0% 8%;
+    --primary-foreground: 40 38% 97%;
+
+    --secondary: 40 20% 92%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 38 18% 90%;
+    --muted-foreground: 0 0% 38%;
+
+    --accent: 38 55% 55%;
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 38% 97%;
+
+    --border: 38 20% 86%;
+    --input: 38 20% 86%;
+    --ring: 38 55% 55%;
+
+    --radius: 0.25rem;
+
+    --gold: 38 55% 55%;
+    --gold-light: 42 68% 72%;
+    --gold-dark: 36 48% 38%;
+
+    --charcoal: 0 0% 8%;
+    --charcoal-light: 0 0% 15%;
+    --dark-gray: 0 0% 22%;
+    --off-white: 40 38% 97%;
+    --cream: 38 30% 94%;
+
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 40 38% 97%;
+    --sidebar-primary: 38 55% 55%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 38% 97%;
+    --sidebar-border: 0 0% 18%;
+    --sidebar-ring: 38 55% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background: hsl(var(--gold) / 0.35);
+    color: hsl(var(--charcoal));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--off-white));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--gold) / 0.6);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--gold));
+  }
+}
+
+@layer components {
+  .container-luxury {
+    @apply mx-auto w-full max-w-[1400px] px-6 md:px-10 xl:px-16;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs md:text-sm tracking-widest2 uppercase text-gold-dark font-medium;
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-gold;
+  }
+
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -0.35em;
+    height: 1px;
+    width: 100%;
+    background: hsl(var(--gold));
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .gold-underline:hover::after,
+  .gold-underline.in-view::after {
+    transform: scaleX(1);
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 20%, hsl(0 0% 100% / 0.35) 45%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-shine:hover::after {
+    transform: translateX(120%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(90deg, hsl(var(--gold-dark)), hsl(var(--gold-light)), hsl(var(--gold-dark)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .card-hover {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px -20px hsl(0 0% 0% / 0.25);
+  }
+
+  .noise-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
